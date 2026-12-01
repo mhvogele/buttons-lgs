@@ -1,0 +1,6 @@
+# Schriftdateien nicht einchecken (Lizenz)
+*.woff
+*.woff2
+*.otf
+*.ttf
+.DS_Store

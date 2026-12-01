@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G29 Button-Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marko+One&display=swap">
+<link rel="stylesheet" href="editor.css">
+<style id="live"></style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Button-Editor · G29</h1><p>Regler verändern die Vorschau sofort. Unten liegt der fertige Code für das Elementor-Widget „HTML“.</p></div>
+  <div class="acts"><button class="btn" id="reset" type="button">Zurücksetzen</button><button class="btn pri" id="copyTop" type="button">Code kopieren</button></div>
+</header>
+
+<main class="wrap">
+  <div class="stack">
+    <section class="panel"><h2>Form</h2><div class="stack" id="form"></div></section>
+    <section class="panel"><h2>Schrift</h2><div class="stack" id="type"></div></section>
+    <section class="panel"><h2>Link &amp; Barrierefreiheit</h2><div class="stack">
+      <label class="chk"><input type="checkbox" id="newTab"> Links in neuem Tab öffnen</label>
+      <label class="chk"><input type="checkbox" id="tabHint"> Vorleser-Hinweis „öffnet in neuem Tab“ anhängen</label>
+      <p class="note">aria-label und Link stellst du je Variante unten ein.</p></div></section>
+    <section class="panel"><h2>Responsiv</h2><div class="stack" id="mob"></div></section>
+    <section class="panel"><h2>Welle &amp; Hover</h2><div class="stack" id="wave"></div></section>
+    <section class="panel" id="vpanel"><h2>Variante bearbeiten</h2>
+      <div class="stack">
+        <label class="f"><span>Variante</span><select id="vsel"></select></label>
+        <div class="acts"><button class="btn" type="button" id="vdup">Duplizieren</button><button class="btn" type="button" id="vnew">Neue Variante</button><button class="btn" type="button" id="vdel">Löschen</button></div>
+        <p class="note" id="vmsg" hidden></p>
+        <div class="stack" id="vars"></div>
+      </div></section>
+  </div>
+
+  <div class="right">
+    <section class="panel">
+      <div class="bar"><h2 style="margin:0">Alle Varianten</h2><span class="acts"><label class="chk"><input type="checkbox" id="force"> Hover-Zustand zeigen</label><label class="chk"><input type="checkbox" id="white"> Heller Grund in Weiß</label></span></div>
+      <p class="note">Klick auf einen Namen öffnet die Variante zum Bearbeiten. Zahlen = Kontrast Schrift/Fläche normal · Hover.</p>
+      <div class="tabs" role="tablist" id="vw" style="margin:12px 0 0">
+        <button class="tab" role="tab" type="button" data-w="360" aria-selected="false">Handy 360</button>
+        <button class="tab" role="tab" type="button" data-w="768" aria-selected="false">Tablet 768</button>
+        <button class="tab" role="tab" type="button" data-w="0" aria-selected="true">Desktop</button>
+      </div>
+      <div class="stage" id="stage" style="margin-top:12px"><div class="lt" id="lt"></div><div class="dk" id="dk"></div></div>
+    </section>
+    <section class="panel">
+      <div class="bar"><h2 style="margin:0">Code für Elementor</h2><span><span class="copied" id="ok" hidden>Kopiert</span> <button class="btn pri" id="copy" type="button">Code kopieren</button></span></div>
+      <div class="tabs" role="tablist" style="margin:12px 0 0" id="cmodes">
+        <button class="tab" role="tab" type="button" data-m="all" aria-selected="true">Komplett</button>
+        <button class="tab" role="tab" type="button" data-m="css" aria-selected="false">Nur CSS (einmal pro Seite)</button>
+        <button class="tab" role="tab" type="button" data-m="one" aria-selected="false">Nur Button: <span id="cname"></span></button>
+      </div>
+      <pre id="code" style="margin-top:12px" tabindex="0"></pre>
+      <p class="note" style="margin-top:10px">Am praktischsten: „Nur CSS“ einmal einbinden (Elementor → Website-Einstellungen → Benutzerdefiniertes CSS, ohne die &lt;style&gt;-Zeilen, oder ein HTML-Widget im Footer-Template). Danach pro Button nur noch „Nur Button“ in ein HTML-Widget und den Link ggf. bei href anpassen. Liegt Nave schon unter „Benutzerdefinierte Schriftarten“, den @font-face-Block löschen.</p>
+    </section>
+  </div>
+</main>
+
+<script src="editor.js"></script>
+</body>
+</html>
