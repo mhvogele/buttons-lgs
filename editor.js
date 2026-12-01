@@ -1,8 +1,8 @@
 {
 const PAL=[['Violett','#5e1f5a'],['Beige','#fbf0dc'],['Orange','#f0901f'],['Helltürkis','#a3d1ae'],['Dunkeltürkis','#33b294'],['Magenta','#ae2f89'],['Rosé','#e6185e'],['Weiß','#ffffff']];
-const DEF={h:64,cut:4,rBig:28,rSmall:6,rArrow:45,iconW:64,padX:40,
-  font:'Nave',fs:22,ls:1,lower:true,fontUrl:'/wp-content/uploads/fonts/nave-black.woff2',
-  wGap:-4,wH:8,wSw:2,wDur:45,arrowShift:4,arrowSize:20,
+const DEF={h:50,cut:4,rBig:22,rSmall:5,rArrow:35,iconW:50,padX:28,
+  font:'Nave',fs:18,ls:1,lower:true,fontUrl:'/wp-content/uploads/fonts/nave-black.woff2',
+  wGap:-3,wH:7,wSw:2,wDur:45,arrowShift:4,arrowSize:17,
   fsM:14,hM:40,padXM:14,bpMin:360,bpMax:1200,newTab:true,tabHint:true,
   vars:[
     {name:'Violett',cls:'g29-btn--violett',ground:'hell',bg:'#5e1f5a',bgH:'#ae2f89',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#a3d1ae',text:'mehr erfahren',aria:'mehr erfahren',href:'#'},
@@ -27,6 +27,8 @@ try{
   for(const k of ['fsM','hM','padXM','bpMin','bpMax'])if(S[k]==null)S[k]=DEF[k];
   for(const k of ['newTab','tabHint'])if(S[k]==null)S[k]=DEF[k];
   for(const v of S.vars){if(v.aria==null)v.aria='mehr erfahren';if(v.href==null)v.href='#'}
+  {const OLD={h:64,rBig:28,rSmall:6,rArrow:45,iconW:64,padX:40,fs:22,wGap:-4,wH:8,arrowSize:20};
+   if(S.h===64&&S.iconW===64)for(const k in OLD)if(S[k]===OLD[k])S[k]=DEF[k];}
   if(S.fsM===16&&S.hM===50&&S.padXM===22){S.fsM=DEF.fsM;S.hM=DEF.hM;S.padXM=DEF.padXM}
   else{const o=JSON.parse(localStorage.getItem('g29-btn-editor-v1')||'null');if(o){delete o.vars;S=Object.assign(S,o)}}
 }catch(e){}
