@@ -16,3 +16,10 @@ Der exportierte Elementor-Code verweist auf den Pfad, der im Editor unter
 „Schrift → Pfad zur Nave-Datei in WordPress“ steht.
 
 Einstellungen werden im Browser (localStorage) gespeichert, je Browser und Domain.
+
+## Slider Revolution 7
+
+Ordner `slider-revolution/`: eigener Editor für das Button-Element von SR7.
+Die Ebene bekommt die Klassen `g29-sr g29-sr--variante`; Form, Schablonen-Schnitt,
+Pfeil, Welle und Hover kommen aus dem Custom CSS des Moduls, aria-label und
+Tastaturbedienung aus dem Custom JS. Der Editor erzeugt alle drei Teile.

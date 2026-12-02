@@ -1,0 +1,57 @@
+/* VOICE: Werkzeug für die Agentur, ruhig, präzise
+   IDEA: Schablonen-Werkbank – links die Stellschrauben, rechts das Werkstück
+   PICTURE: die Buttons selbst, groß, auf Beige und Violett
+   COLOUR and TYPE: G29 Violett/Beige, Rosé als Akzent; Nave/Marko One für Titel, System-Sans für Bedienung
+   LAYOUT: Vorschau + Code rechts sticky, Regler links; unter 900px gestapelt */
+/* Nave Black: Datei nave-black.woff2 neben index.html legen, sonst erscheint Marko One */
+@font-face{font-family:'Nave';src:url('nave-black.woff2') format('woff2');font-weight:900;font-display:swap}
+:root{color-scheme:light;--bg:#fbf0dc;--ink:#5e1f5a;--mut:#7d4a79;--line:#e3d5b8;--card:#fffbf3;--vio:#5e1f5a;--rose:#e6185e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aptos,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+h1{font:900 40px/1.05 'Nave','Marko One',Georgia,serif;margin:0}
+h2{font:900 20px/1.2 'Nave','Marko One',Georgia,serif;margin:0 0 14px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:32px max(4vw,16px) 20px}
+.top p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:700 13px/1 inherit;font-family:inherit;letter-spacing:.04em;border:2px solid var(--vio);background:transparent;color:var(--vio);border-radius:999px;padding:0 18px;height:44px;cursor:pointer}
+.btn.pri{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn:hover{background:var(--vio);color:#fbf0dc;border-color:var(--vio)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;padding:0 max(4vw,16px) 48px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center}
+.row label{font-weight:600;font-size:14px}
+.row input[type=range]{grid-column:1/-1;accent-color:var(--vio);width:100%;height:24px}
+.row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;white-space:nowrap}
+select,input[type=text],input[type=url]{font:16px/1.2 inherit;font-family:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.f{display:flex;flex-direction:column;gap:6px}.f>span{font-weight:600;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:0 14px;height:40px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--vio);border-color:var(--vio);color:#fbf0dc}
+.col{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.col>span{font-weight:600;font-size:14px}
+.sw{display:flex;gap:4px;flex-wrap:wrap;grid-column:1/-1}
+.sw button{width:28px;height:28px;border-radius:999px;border:2px solid rgba(94,31,90,.25);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{outline:3px solid var(--vio);outline-offset:2px}
+input[type=color]{width:44px;height:32px;border:1.5px solid var(--line);border-radius:6px;padding:2px;background:#fff;cursor:pointer}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--vio)}
+.right{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+.stage{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.stage{margin-inline:auto;max-width:100%;transition:width .2s}
+.stage .lt,.stage .dk{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:40px 32px;min-height:150px;container-type:inline-size}
+.stage.narrow .lt,.stage.narrow .dk{padding:28px 16px;gap:20px}
+.stage .lt{background:var(--lt,#fbf0dc)}.stage .dk{background:#5e1f5a}
+.item{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.item .nm{border:0;background:none;padding:2px 0;font:600 13px/1.3 inherit;font-family:inherit;color:#5e1f5a;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.dk .item .nm{color:#fbf0dc}
+.item .nm[aria-current=true]{text-decoration-thickness:3px;text-decoration-color:#e6185e}
+.item small{font-size:12px;color:#7d4a79;font-variant-numeric:tabular-nums}.dk .item small{color:#d9c6d4}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+pre{margin:0;max-height:360px;overflow:auto;background:#2a0e29;color:#fbf0dc;border-radius:12px;padding:18px;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.note{font-size:13px;color:var(--mut);margin:0}
+.copied{color:#1f7a63;font-weight:700;font-size:14px}
+hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.right{position:static;order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
