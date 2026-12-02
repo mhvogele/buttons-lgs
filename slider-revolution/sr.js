@@ -78,17 +78,16 @@ const LEVELS=[['Desktop','fs'],['Notebook','fsN'],['Tablet','fsT'],['Mobile','fs
 let level=0;
 function lv(key){const f=S[key],span=S.fs-S.fsM,t=span?(f-S.fsM)/span:1,r=x=>Math.round(x*10)/10;
   const R=Math.round,h=R(S.hM+t*(S.h-S.hM)),pad=R(S.padXM+t*(S.padX-S.padXM)),icon=S.iconW*f/S.fs;
-  return {fs:f,h,pad,padR:R(pad+S.cut+icon),ls:r(S.ls/100*f)}}
+  return {fs:f,h,pad,ext:R(S.cut+icon),ls:r(S.ls/100*f)}}
 const em=x=>(Math.round(x/S.fs*1000)/1000)+'em';
 function waveImg(col){const sw=(S.wSw*10/S.wH).toFixed(2);return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' preserveAspectRatio='none'%3E%3Cpath d='M0 8.6 Q8 -0.6 16 8.6' fill='none' stroke='%23${col.slice(1)}' stroke-width='${sw}' stroke-linecap='round'/%3E%3C/svg%3E")`}
 function css(fontUrl,force){
   const v0=S.vars[0],I='!important';
   const H=(a)=>[`.g29-sr:hover${a}`,`.g29-sr:focus-visible${a}`].concat(force?[`.g29-force .g29-sr${a}`]:[]).join(',\n');
-  const mask=`linear-gradient(to left, #000 var(--g29-icon), transparent var(--g29-icon), transparent calc(var(--g29-icon) + var(--g29-cut)), #000 calc(var(--g29-icon) + var(--g29-cut)))`;
   return `/* G29 Schablonen-Buttons für Slider Revolution 7
    Ebene: Button, Klassen „g29-sr g29-sr--variante“.
-   Größe, Abstände und Schrift kommen aus den SR-Einstellungen der Ebene –
-   dieses CSS ändert keine Maße, damit die Positionierung von SR stimmt. */
+   Die Ebene ist nur das Textfeld (Größe/Padding aus SR). Das Pfeilfeld hängt
+   das CSS rechts außen an, mit Schablonen-Schnitt dazwischen. */
 @font-face {
   font-family: 'Nave';
   src: url('${fontUrl}') format('woff2');
@@ -108,7 +107,10 @@ function css(fontUrl,force){
   --g29-cut: ${S.cut}px;
   --g29-arrow: ${em(S.arrowSize)};
   --g29-wave-h: ${em(S.wH)};
-  border-radius: ${em(S.rBig)} ${em(S.rSmall)} ${em(S.rArrow)} ${em(S.rSmall)} ${I};
+  border-radius: ${em(S.rBig)} 0 0 ${em(S.rSmall)} ${I};
+  font-family: ${FONTS[S.font]} ${I};
+  font-weight: ${S.font==='Marko One'?400:S.font==='Aptos'?700:900} ${I};${S.lower?'\n  text-transform: lowercase ${I};':''}
+  overflow: visible ${I};
   color: var(--g29-fg) ${I};
   background-color: transparent ${I};
   background-image:
@@ -124,17 +126,26 @@ function css(fontUrl,force){
   box-shadow: none ${I};
   text-decoration: none ${I};
   cursor: pointer;
-  -webkit-mask: ${mask} ${I};
-  mask: ${mask} ${I};
   transition: color .2s ease, background-size ${(S.wDur/100).toFixed(2)}s ease ${I};
 }
 .g29-sr * { color: inherit ${I}; }
-/* Pfeil */
+/* Pfeilfeld rechts außen, getrennt durch den Schablonen-Schnitt */
 .g29-sr::before {
   content: '' ${I};
-  position: absolute;
+  position: absolute ${I};
+  top: 0;
+  bottom: 0;
+  left: calc(100% + var(--g29-cut));
+  width: var(--g29-icon);
+  border-radius: 0 ${em(S.rSmall)} ${em(S.rArrow)} 0;
+  background: var(--g29-cur);
+}
+/* Pfeil */
+.g29-sr::after {
+  content: '' ${I};
+  position: absolute ${I};
   top: 50%;
-  right: calc((var(--g29-icon) - var(--g29-arrow)) / 2);
+  left: calc(100% + var(--g29-cut) + (var(--g29-icon) - var(--g29-arrow)) / 2);
   width: var(--g29-arrow);
   height: var(--g29-arrow);
   margin-top: calc(var(--g29-arrow) / -2);
@@ -149,15 +160,13 @@ ${H('')} {
   color: var(--g29-fg-hover) ${I};
   background-size: 0% 100%, calc(var(--g29-wave-h) * 1.6) var(--g29-wave-h), 100% 100% ${I};
 }
-${H('::before')} {
+${H('::after')} {
   transform: translateX(${S.arrowShift}px);
 }
 .g29-sr:focus { outline: none; }
 .g29-sr:focus-visible {
   outline: 3px solid var(--g29-focus) ${I};
   outline-offset: 4px ${I};
-  -webkit-mask: none ${I};
-  mask: none ${I};
 }
 ${S.vars.map(v=>`.g29-sr.${clsOf(v)} {${v.ground==='dunkel'?'\n  --g29-focus: #a3d1ae;':''}
   --g29-bg: ${v.bg};
@@ -167,10 +176,10 @@ ${S.vars.map(v=>`.g29-sr.${clsOf(v)} {${v.ground==='dunkel'?'\n  --g29-focus: #a
   --g29-wave-img: ${waveImg(v.wave)};
 }`).join('\n')}
 @media (prefers-reduced-motion: reduce) {
-  .g29-sr, .g29-sr::before { transition: none ${I}; }
+  .g29-sr, .g29-sr::after { transition: none ${I}; }
 }`;
 }
-function levelStyle(L){return `font-family:${FONTS[S.font]};font-weight:${S.font==='Marko One'?400:S.font==='Aptos'?700:900};font-size:${L.fs}px;line-height:${L.h}px;height:${L.h}px;padding:0 ${L.padR}px 0 ${L.pad}px;letter-spacing:${L.ls}px;${S.lower?'text-transform:lowercase;':''}white-space:nowrap`}
+function levelStyle(L){return `font-family:${FONTS[S.font]};font-weight:${S.font==='Marko One'?400:S.font==='Aptos'?700:900};font-size:${L.fs}px;line-height:${L.h}px;height:${L.h}px;padding:0 ${L.pad}px;margin-right:${L.ext}px;letter-spacing:${L.ls}px;${S.lower?'text-transform:lowercase;':''}white-space:nowrap`}
 function clsOf(v){return (v.cls||'g29-sr--variante').trim().replace(/[^A-Za-z0-9_-]/g,'-')}
 function ariaOf(v){const a=(v.aria||'').trim();return a||v.text}
 function markup(v){return `<a class="g29-sr ${clsOf(v)}" href="${esc(v.href||'#')}" aria-label="${esc(ariaOf(v))}" style="${levelStyle(lv(LEVELS[level][1]))}">${esc(v.text)}</a>`}
@@ -206,7 +215,7 @@ function layerText(v){const a=(v.aria||'').trim();return `So richtest du die Var
 
 1. Ebene hinzufügen → Button
    Text: ${v.text}
-   Kein Icon wählen – den Pfeil zeichnet das CSS ins rechte Padding.
+   Kein Icon wählen – Pfeil und Pfeilfeld setzt das CSS rechts an.
 
 2. Attribute (Layer Attributes)
    Classes: g29-sr ${clsOf(v)}
@@ -220,11 +229,14 @@ function layerText(v){const a=(v.aria||'').trim();return `So richtest du die Var
 4. Größe & Schrift (Style) – je Gerät eintragen
    Schrift: ${S.font}${S.font==='Nave'?' (Black, 900)':''}${S.lower?' · Text Transform: lowercase':''}
    Breite und Höhe: auto · Zeilenumbruch (Line Wrap): aus · Text Align: links
-${'   '+['Gerät','Schrift','Zeilenhöhe','Padding L','Padding R','Laufweite'].map((x,i)=>x.padEnd(i?11:10)).join('')}
-${LEVELS.map(([n,k])=>{const L=lv(k);return '   '+[n,L.fs+'px',L.h+'px',L.pad+'px',L.padR+'px',L.ls+'px'].map((x,i)=>String(x).padEnd(i?11:10)).join('')}).join('\n')}
+${'   '+['Gerät','Schrift','Zeilenhöhe','Padding L+R','Laufweite','Pfeilfeld'].map((x,i)=>x.padEnd(i?13:10)).join('')}
+${LEVELS.map(([n,k])=>{const L=lv(k);return '   '+[n,L.fs+'px',L.h+'px',L.pad+'px',L.ls+'px','+'+L.ext+'px'].map((x,i)=>String(x).padEnd(i?13:10)).join('')}).join('\n')}
    Padding oben/unten: 0 · Rahmen: keiner
    Hintergrund, Ecken und Hover-Farben in SR: egal – das CSS übernimmt sie.
-   Positionieren wie gewohnt in SR (Ausrichtung, X/Y).
+   Positionieren wie gewohnt in SR. Die Ebene ist nur das Textfeld; das
+   Pfeilfeld ragt rechts um den Wert „Pfeilfeld“ heraus. Bei Ausrichtung
+   rechts: X-Versatz um diesen Wert vergrößern. Bei Ausrichtung mittig:
+   X um die Hälfte nach links.
 
 5. Einmal pro Modul
    Moduleinstellungen → CSS/jQuery → Custom CSS: Reiter „2 · Custom CSS“
