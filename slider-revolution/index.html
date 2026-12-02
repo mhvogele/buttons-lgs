@@ -11,7 +11,7 @@
 </head>
 <body>
 <header class="top">
-  <div><h1>G29 Buttons · Slider Revolution 7</h1><p>Für das Button-Element von SR7: Die Ebene bekommt eine Klasse, Größe und Schrift stellst du je Gerät in SR ein, Farben, Ecken, Schnitt, Pfeil, Welle und Hover kommen aus dem Custom CSS. Positioniert wird ganz normal in SR.</p></div>
+  <div><h1>G29 Buttons · Slider Revolution 7</h1><p>Reines HTML für eine Text-Ebene in SR7, dazu einmal Custom CSS pro Modul. Positioniert wird ganz normal in SR.</p></div>
   <div class="acts"><button class="btn" id="reset" type="button">Zurücksetzen</button><button class="btn pri" id="copyTop" type="button">Code kopieren</button></div>
 </header>
 
@@ -23,7 +23,7 @@
       <label class="chk"><input type="checkbox" id="newTab"> Links in neuem Tab öffnen</label>
       <label class="chk"><input type="checkbox" id="tabHint"> Vorleser-Hinweis „öffnet in neuem Tab“ anhängen</label>
       <p class="note">aria-label und Link stellst du je Variante unten ein.</p></div></section>
-    <section class="panel"><h2>Geräte-Stufen (SR7)</h2><div class="stack" id="mob"></div></section>
+    <section class="panel"><h2>Responsiv</h2><div class="stack" id="mob"></div></section>
     <section class="panel"><h2>Welle &amp; Hover</h2><div class="stack" id="wave"></div></section>
     <section class="panel" id="vpanel"><h2>Variante bearbeiten</h2>
       <div class="stack">
@@ -39,19 +39,17 @@
       <div class="bar"><h2 style="margin:0">Alle Varianten</h2><span class="acts"><label class="chk"><input type="checkbox" id="force"> Hover-Zustand zeigen</label><label class="chk"><input type="checkbox" id="white"> Heller Grund in Weiß</label></span></div>
       <p class="note">Klick auf einen Namen öffnet die Variante zum Bearbeiten. Zahlen = Kontrast Schrift/Fläche normal · Hover.</p>
       <div class="tabs" role="tablist" id="vw" style="margin:12px 0 0">
-        <button class="tab" role="tab" type="button" data-lv="0" aria-selected="true">Desktop</button>
-        <button class="tab" role="tab" type="button" data-lv="1" aria-selected="false">Notebook</button>
-        <button class="tab" role="tab" type="button" data-lv="2" aria-selected="false">Tablet</button>
-        <button class="tab" role="tab" type="button" data-lv="3" aria-selected="false">Mobile</button>
+        <button class="tab" role="tab" type="button" data-w="360" aria-selected="false">Handy 360</button>
+        <button class="tab" role="tab" type="button" data-w="768" aria-selected="false">Tablet 768</button>
+        <button class="tab" role="tab" type="button" data-w="0" aria-selected="true">Desktop</button>
       </div>
       <div class="stage" id="stage" style="margin-top:12px"><div class="lt" id="lt"></div><div class="dk" id="dk"></div></div>
     </section>
     <section class="panel">
       <div class="bar"><h2 style="margin:0">Einbau in Slider Revolution</h2><span><span class="copied" id="ok" hidden>Kopiert</span> <button class="btn pri" id="copy" type="button">Code kopieren</button></span></div>
       <div class="tabs" role="tablist" style="margin:12px 0 0" id="cmodes">
-        <button class="tab" role="tab" type="button" data-m="layer" aria-selected="true">1 · Ebene einrichten: <span id="cname"></span></button>
-        <button class="tab" role="tab" type="button" data-m="css" aria-selected="false">2 · Custom CSS</button>
-        <button class="tab" role="tab" type="button" data-m="js" aria-selected="false">3 · Custom JS (Barrierefreiheit)</button>
+        <button class="tab" role="tab" type="button" data-m="one" aria-selected="true">1 · Text-Ebene: <span id="cname"></span></button>
+        <button class="tab" role="tab" type="button" data-m="css" aria-selected="false">2 · Custom CSS (einmal pro Modul)</button>
       </div>
       <pre id="code" style="margin-top:12px" tabindex="0"></pre>
       <p class="note" style="margin-top:10px" id="howto"></p>
