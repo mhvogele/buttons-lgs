@@ -4,6 +4,7 @@ const DEF={h:50,cut:4,rBig:22,rSmall:5,rArrow:35,iconW:50,padX:28,
   font:'Nave',fs:18,ls:1,lower:true,fontUrl:'/wp-content/uploads/fonts/nave-black.woff2',
   wGap:-3,wH:7,wSw:2,wDur:45,arrowShift:4,arrowSize:17,
   fsM:14,hM:40,padXM:14,bpMin:360,bpMax:1200,newTab:true,tabHint:true,
+  v3grounds:true,
   vars:[
     {name:'Violett',cls:'g29-btn--violett',ground:'hell',bg:'#5e1f5a',bgH:'#ae2f89',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#a3d1ae',text:'mehr erfahren',aria:'mehr erfahren',href:'#'},
     {name:'Magenta',cls:'g29-btn--magenta',ground:'hell',bg:'#ae2f89',bgH:'#5e1f5a',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#a3d1ae',text:'mehr erfahren',aria:'mehr erfahren',href:'#'},
@@ -17,7 +18,16 @@ const DEF={h:50,cut:4,rBig:22,rSmall:5,rArrow:35,iconW:50,padX:28,
     {name:'Orange auf Violett',cls:'g29-btn--orange-dunkel',ground:'dunkel',bg:'#f0901f',bgH:'#fbf0dc',fg:'#5e1f5a',fgH:'#5e1f5a',wave:'#e6185e',text:'zum programm',aria:'mehr erfahren',href:'#'},
     {name:'Rosé auf Violett',cls:'g29-btn--rose-dunkel',ground:'dunkel',bg:'#e6185e',bgH:'#fbf0dc',fg:'#ffffff',fgH:'#5e1f5a',wave:'#e6185e',text:'tickets sichern',aria:'mehr erfahren',href:'#'},
     {name:'Dunkeltürkis auf Violett',cls:'g29-btn--dunkeltuerkis-dunkel',ground:'dunkel',bg:'#33b294',bgH:'#fbf0dc',fg:'#5e1f5a',fgH:'#5e1f5a',wave:'#33b294',text:'anfahrt planen',aria:'mehr erfahren',href:'#'},
-    {name:'Weiß auf Violett',cls:'g29-btn--weiss-dunkel',ground:'dunkel',bg:'#ffffff',bgH:'#f0901f',fg:'#5e1f5a',fgH:'#5e1f5a',wave:'#5e1f5a',text:'kontakt',aria:'mehr erfahren',href:'#'}
+    {name:'Weiß auf Violett',cls:'g29-btn--weiss-dunkel',ground:'dunkel',bg:'#ffffff',bgH:'#f0901f',fg:'#5e1f5a',fgH:'#5e1f5a',wave:'#5e1f5a',text:'kontakt',aria:'mehr erfahren',href:'#'},
+    {name:'Violett auf Orange',cls:'g29-btn--violett-orange',ground:'orange',bg:'#5e1f5a',bgH:'#ae2f89',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#f0901f',text:'mehr erfahren',aria:'mehr erfahren',href:'#'},
+    {name:'Weiß auf Orange',cls:'g29-btn--weiss-orange',ground:'orange',bg:'#ffffff',bgH:'#5e1f5a',fg:'#5e1f5a',fgH:'#fbf0dc',wave:'#f0901f',text:'kontakt',aria:'mehr erfahren',href:'#'},
+    {name:'Beige auf Orange',cls:'g29-btn--beige-orange',ground:'orange',bg:'#fbf0dc',bgH:'#5e1f5a',fg:'#5e1f5a',fgH:'#fbf0dc',wave:'#f0901f',text:'zum programm',aria:'mehr erfahren',href:'#'},
+    {name:'Violett auf Helltürkis',cls:'g29-btn--violett-helltuerkis',ground:'helltuerkis',bg:'#5e1f5a',bgH:'#ae2f89',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#a3d1ae',text:'mehr erfahren',aria:'mehr erfahren',href:'#'},
+    {name:'Magenta auf Helltürkis',cls:'g29-btn--magenta-helltuerkis',ground:'helltuerkis',bg:'#ae2f89',bgH:'#5e1f5a',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#a3d1ae',text:'unser garten',aria:'mehr erfahren',href:'#'},
+    {name:'Rosé auf Helltürkis',cls:'g29-btn--rose-helltuerkis',ground:'helltuerkis',bg:'#e6185e',bgH:'#5e1f5a',fg:'#ffffff',fgH:'#fbf0dc',wave:'#a3d1ae',text:'tickets sichern',aria:'mehr erfahren',href:'#'},
+    {name:'Violett auf Dunkeltürkis',cls:'g29-btn--violett-dunkeltuerkis',ground:'dunkeltuerkis',bg:'#5e1f5a',bgH:'#ae2f89',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#33b294',text:'mehr erfahren',aria:'mehr erfahren',href:'#'},
+    {name:'Weiß auf Dunkeltürkis',cls:'g29-btn--weiss-dunkeltuerkis',ground:'dunkeltuerkis',bg:'#ffffff',bgH:'#5e1f5a',fg:'#5e1f5a',fgH:'#fbf0dc',wave:'#33b294',text:'kontakt',aria:'mehr erfahren',href:'#'},
+    {name:'Beige auf Dunkeltürkis',cls:'g29-btn--beige-dunkeltuerkis',ground:'dunkeltuerkis',bg:'#fbf0dc',bgH:'#5e1f5a',fg:'#5e1f5a',fgH:'#fbf0dc',wave:'#33b294',text:'anfahrt planen',aria:'mehr erfahren',href:'#'}
   ]};
 const KEY='g29-srhtml-editor-v1';
 let S=JSON.parse(JSON.stringify(DEF)),cur=0,light='#fbf0dc',codeMode='one';
@@ -29,6 +39,7 @@ try{
   for(const v of S.vars){if(v.aria==null)v.aria='mehr erfahren';if(v.href==null)v.href='#'}
   {const OLD={h:64,rBig:28,rSmall:6,rArrow:45,iconW:64,padX:40,fs:22,wGap:-4,wH:8,arrowSize:20};
    if(S.h===64&&S.iconW===64)for(const k in OLD)if(S[k]===OLD[k])S[k]=DEF[k];}
+  if(s&&s.vars&&!s.v3grounds){for(const d of DEF.vars)if(['orange','helltuerkis','dunkeltuerkis'].includes(d.ground)&&!S.vars.some(v=>v.cls===d.cls))S.vars.push(JSON.parse(JSON.stringify(d)));S.v3grounds=true}
   if(S.fsM===16&&S.hM===50&&S.padXM===22){S.fsM=DEF.fsM;S.hM=DEF.hM;S.padXM=DEF.padXM}
 }catch(e){}
 
@@ -51,13 +62,15 @@ function build(){
   document.getElementById('newTab').checked=S.newTab;document.getElementById('tabHint').checked=S.tabHint;
   buildSel();buildVar();
 }
-function buildSel(){document.getElementById('vsel').innerHTML=S.vars.map((v,i)=>`<option value="${i}" ${i===cur?'selected':''}>${esc(v.name)} · ${v.ground==='dunkel'?'auf Violett':'auf hellem Grund'}</option>`).join('');const c=document.getElementById('cname');if(c)c.textContent=S.vars[cur].name}
+const GROUNDS=[['hell','hell (Beige/Weiß)','auf hellem Grund','lt'],['dunkel','dunkel (Violett)','auf Violett','dk'],['orange','Orange','auf Orange','or'],['helltuerkis','Helltürkis','auf Helltürkis','ht'],['dunkeltuerkis','Dunkeltürkis','auf Dunkeltürkis','dt']];
+const gOf=v=>GROUNDS.find(g=>g[0]===v.ground)||GROUNDS[0];
+function buildSel(){document.getElementById('vsel').innerHTML=S.vars.map((v,i)=>`<option value="${i}" ${i===cur?'selected':''}>${esc(v.name)} · ${gOf(v)[2]}</option>`).join('');const c=document.getElementById('cname');if(c)c.textContent=S.vars[cur].name}
 const COLS=[['bg','Fläche'],['bgH','Fläche bei Hover'],['fg','Schrift & Pfeil'],['fgH','Schrift bei Hover'],['wave','Welle']];
 function buildVar(){
   const v=S.vars[cur];
   document.getElementById('vars').innerHTML=`<label class="f"><span>Name</span><input type="text" id="vname" value="${esc(v.name)}"></label>
   <label class="f"><span>CSS-Klasse</span><input type="text" id="vcls" value="${esc(v.cls)}" spellcheck="false"></label>
-  <label class="f"><span>Für Untergrund</span><select id="vground"><option value="hell" ${v.ground!=='dunkel'?'selected':''}>hell (Beige/Weiß)</option><option value="dunkel" ${v.ground==='dunkel'?'selected':''}>dunkel (Violett)</option></select></label>
+  <label class="f"><span>Für Untergrund</span><select id="vground">${GROUNDS.map(g=>`<option value="${g[0]}" ${gOf(v)[0]===g[0]?'selected':''}>${g[1]}</option>`).join('')}</select></label>
   <label class="f"><span>Beschriftung</span><input type="text" id="vtext" value="${esc(v.text)}"></label>
   <label class="f"><span>aria-label (für Screenreader)</span><input type="text" id="varia" value="${esc(v.aria)}"></label>
   <p class="note" id="ariaWarn" hidden>Tipp: Der sichtbare Text sollte im aria-label vorkommen, sonst findet Sprachsteuerung den Button nicht (z. B. „${esc(v.text)} – mehr erfahren“).</p>
@@ -227,8 +240,7 @@ const HOW={one:'Nur die eine HTML-Zeile aus Schritt 2 in die Text-Ebene kopieren
 function render(){
   document.getElementById('live').textContent=css('nave-black.woff2',true,'cqi').replace(/^  /gm,'');
   const item=(v)=>{const i=S.vars.indexOf(v),f=r=>r.toFixed(1).replace('.',',');return `<div class="item">${markup(v)}<button class="nm" type="button" data-e="${i}" aria-current="${i===cur}">${esc(v.name)}</button><small>${f(ratio(v.fg,v.bg))} · ${f(ratio(v.fgH,v.bgH))}${Math.min(ratio(v.fg,v.bg),ratio(v.fgH,v.bgH))<4.5?' · nur große Schrift':''}</small></div>`};
-  document.getElementById('lt').innerHTML=S.vars.filter(v=>v.ground!=='dunkel').map(item).join('');
-  document.getElementById('dk').innerHTML=S.vars.filter(v=>v.ground==='dunkel').map(item).join('');
+  for(const g of GROUNDS){const el=document.getElementById(g[3]);if(!el)continue;const list=S.vars.filter(v=>gOf(v)[0]===g[0]);el.innerHTML=list.map(item).join('');el.hidden=!list.length}
   document.getElementById('code').textContent=fullCode();
   const hw=document.getElementById('howto');if(hw)hw.textContent=HOW[codeMode];
   const c=document.getElementById('cname');if(c)c.textContent=S.vars[cur].name;
