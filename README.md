@@ -20,6 +20,7 @@ Einstellungen werden im Browser (localStorage) gespeichert, je Browser und Domai
 ## Slider Revolution 7
 
 Ordner `slider-revolution/`: eigener Editor für das Button-Element von SR7.
-Die Ebene bekommt die Klassen `g29-sr g29-sr--variante`; Form, Schablonen-Schnitt,
-Pfeil, Welle und Hover kommen aus dem Custom CSS des Moduls, aria-label und
-Tastaturbedienung aus dem Custom JS. Der Editor erzeugt alle drei Teile.
+Die Ebene bekommt die Klassen `g29-sr g29-sr--variante`. Größe, Padding und Schrift
+werden je Geräte-Stufe in SR eingetragen (der Editor liefert die Werte), damit die
+Positionierung von SR stimmt. Farben, Ecken, Schablonen-Schnitt, Pfeil, Welle und Hover
+kommen aus dem Custom CSS des Moduls, aria-label und Tastaturbedienung aus dem Custom JS.

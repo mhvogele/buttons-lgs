@@ -3,7 +3,7 @@ const PAL=[['Violett','#5e1f5a'],['Beige','#fbf0dc'],['Orange','#f0901f'],['Hell
 const DEF={h:50,cut:4,rBig:22,rSmall:5,rArrow:35,iconW:50,padX:28,
   font:'Nave',fs:18,ls:1,lower:true,fontUrl:'/wp-content/uploads/fonts/nave-black.woff2',
   wGap:-3,wH:7,wSw:2,wDur:45,arrowShift:4,arrowSize:17,
-  fsM:14,hM:40,padXM:14,bpMin:360,bpMax:1200,newTab:true,tabHint:true,
+  fsM:14,hM:40,padXM:14,fsN:17,fsT:16,bpMin:360,bpMax:1200,newTab:true,tabHint:true,
   vars:[
     {name:'Violett',cls:'g29-sr--violett',ground:'hell',bg:'#5e1f5a',bgH:'#ae2f89',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#a3d1ae',text:'mehr erfahren',aria:'mehr erfahren',href:'#'},
     {name:'Magenta',cls:'g29-sr--magenta',ground:'hell',bg:'#ae2f89',bgH:'#5e1f5a',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#a3d1ae',text:'mehr erfahren',aria:'mehr erfahren',href:'#'},
@@ -24,7 +24,7 @@ let S=JSON.parse(JSON.stringify(DEF)),cur=0,light='#fbf0dc',codeMode='layer';
 try{
   const s=JSON.parse(localStorage.getItem(KEY)||'null');
   if(s&&s.vars)S=Object.assign(S,s);
-  for(const k of ['fsM','hM','padXM','bpMin','bpMax'])if(S[k]==null)S[k]=DEF[k];
+  for(const k of ['fsM','hM','padXM','bpMin','bpMax','fsN','fsT'])if(S[k]==null)S[k]=DEF[k];
   for(const k of ['newTab','tabHint'])if(S[k]==null)S[k]=DEF[k];
   for(const v of S.vars){if(v.aria==null)v.aria='mehr erfahren';if(v.href==null)v.href='#'}
   {const OLD={h:64,rBig:28,rSmall:6,rArrow:45,iconW:64,padX:40,fs:22,wGap:-4,wH:8,arrowSize:20};
@@ -38,7 +38,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const sliders={
   form:[['h','Höhe',36,100,1,'px'],['cut','Schablonen-Schnitt',0,14,1,'px'],['rBig','Radius oben links',0,64,1,'px'],['rSmall','Radius kleine Ecken',0,24,1,'px'],['rArrow','Bogen unten rechts',0,100,1,'px'],['iconW','Breite Pfeilfeld',36,120,1,'px'],['padX','Innenabstand Text',8,80,1,'px']],
   type:[['fs','Schriftgröße',12,40,1,'px'],['ls','Laufweite',-4,16,1,'/100 em']],
-  mob:[['fsM','Schriftgröße am Handy',11,32,1,'px'],['hM','Höhe am Handy',32,100,1,'px'],['padXM','Innenabstand am Handy',6,80,1,'px'],['bpMin','Klein ab Bildschirmbreite ≤',300,600,10,'px'],['bpMax','Voll ab Bildschirmbreite ≥',700,1600,10,'px']],
+  mob:[['fsN','Schrift Notebook',11,40,1,'px'],['fsT','Schrift Tablet',11,40,1,'px'],['fsM','Schrift Mobile',11,40,1,'px'],['hM','Höhe Mobile',28,100,1,'px'],['padXM','Innenabstand Mobile',6,80,1,'px']],
   wave:[['wGap','Abstand Welle ↔ Text',-14,12,1,'px'],['wH','Wellenhöhe',3,16,1,'px'],['wSw','Linienstärke',1,4,.5,'px'],['wDur','Einlaufzeit',0,120,5,'/100 s'],['arrowShift','Pfeil bei Hover',0,12,1,'px'],['arrowSize','Pfeilgröße',12,32,1,'px']]
 };
 function slider([k,l,mi,ma,st,u]){return `<div class="row"><label for="s-${k}">${l}</label><output id="o-${k}">${S[k]} ${u}</output><input type="range" id="s-${k}" data-k="${k}" data-u="${u}" min="${mi}" max="${ma}" step="${st}" value="${S[k]}"></div>`}
@@ -47,7 +47,7 @@ function build(){
   document.getElementById('type').innerHTML=`<label class="f"><span>Schrift</span><select id="font">${Object.keys(FONTS).map(f=>`<option ${f===S.font?'selected':''}>${f}</option>`).join('')}</select></label>`+sliders.type.map(slider).join('')+
    `<label class="chk"><input type="checkbox" id="lower" ${S.lower?'checked':''}> Kleinbuchstaben erzwingen</label><label class="f"><span>Pfad zur Nave-Datei in WordPress</span><input type="text" id="fontUrl" value="${esc(S.fontUrl)}"></label>`;
   document.getElementById('wave').innerHTML=sliders.wave.map(slider).join('');
-  document.getElementById('mob').innerHTML=`<p class="note">Zwischen den beiden Bildschirmbreiten wird alles fließend kleiner: Schrift, Höhe, Abstände, Radien, Pfeil und Welle. Werte oben gelten für Desktop.</p>`+sliders.mob.map(slider).join('');
+  document.getElementById('mob').innerHTML=`<p class="note">Die vier Geräte-Stufen von Slider Revolution. Desktop-Werte stehen oben bei Form und Schrift. Höhe und Innenabstand von Notebook und Tablet liegen anteilig zwischen Mobile und Desktop. Ecken, Pfeil und Welle skalieren mit der Schriftgröße.</p>`+sliders.mob.map(slider).join('');
   document.getElementById('newTab').checked=S.newTab;document.getElementById('tabHint').checked=S.tabHint;
   buildSel();buildVar();
 }
@@ -74,13 +74,21 @@ function contrast(){ariaCheck();const v=S.vars[cur],a=ratio(v.fg,v.bg),b=ratio(v
 function fl(min,max,u){min=Math.round(min*10)/10;max=Math.round(max*10)/10;if(min===max)return max+'px';const a=Math.min(min,max),b=Math.max(min,max),lo=S.bpMin,hi=Math.max(S.bpMax,S.bpMin+10);return `clamp(${a}px, calc(${min}px + ${(max-min).toFixed(1)} * (100${u} - ${lo}px) / ${hi-lo}), ${b}px)`}
 const ARROW="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E";
 function waveTile(){const sw=(S.wSw*10/S.wH).toFixed(2);return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' preserveAspectRatio='none'%3E%3Cpath d='M0 8.6 Q8 -0.6 16 8.6' fill='none' stroke='%23000' stroke-width='${sw}' stroke-linecap='round'/%3E%3C/svg%3E`}
-function css(fontUrl,force,u='vw'){
-  const k=S.hM/S.h,F=(v)=>fl(v*k,v,u),v0=S.vars[0],I='!important';
+const LEVELS=[['Desktop','fs'],['Notebook','fsN'],['Tablet','fsT'],['Mobile','fsM']];
+let level=0;
+function lv(key){const f=S[key],span=S.fs-S.fsM,t=span?(f-S.fsM)/span:1,r=x=>Math.round(x*10)/10;
+  const R=Math.round,h=R(S.hM+t*(S.h-S.hM)),pad=R(S.padXM+t*(S.padX-S.padXM)),icon=S.iconW*f/S.fs;
+  return {fs:f,h,pad,padR:R(pad+S.cut+icon),ls:r(S.ls/100*f)}}
+const em=x=>(Math.round(x/S.fs*1000)/1000)+'em';
+function waveImg(col){const sw=(S.wSw*10/S.wH).toFixed(2);return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' preserveAspectRatio='none'%3E%3Cpath d='M0 8.6 Q8 -0.6 16 8.6' fill='none' stroke='%23${col.slice(1)}' stroke-width='${sw}' stroke-linecap='round'/%3E%3C/svg%3E")`}
+function css(fontUrl,force){
+  const v0=S.vars[0],I='!important';
   const H=(a)=>[`.g29-sr:hover${a}`,`.g29-sr:focus-visible${a}`].concat(force?[`.g29-force .g29-sr${a}`]:[]).join(',\n');
   const mask=`linear-gradient(to left, #000 var(--g29-icon), transparent var(--g29-icon), transparent calc(var(--g29-icon) + var(--g29-cut)), #000 calc(var(--g29-icon) + var(--g29-cut)))`;
-  const wt=waveTile();
   return `/* G29 Schablonen-Buttons für Slider Revolution 7
-   Ebene: Button, Klassen „g29-sr g29-sr--variante“ */
+   Ebene: Button, Klassen „g29-sr g29-sr--variante“.
+   Größe, Abstände und Schrift kommen aus den SR-Einstellungen der Ebene –
+   dieses CSS ändert keine Maße, damit die Positionierung von SR stimmt. */
 @font-face {
   font-family: 'Nave';
   src: url('${fontUrl}') format('woff2');
@@ -93,46 +101,34 @@ function css(fontUrl,force,u='vw'){
   --g29-bg-hover: ${v0.bgH};
   --g29-fg: ${v0.fg};
   --g29-fg-hover: ${v0.fgH};
-  --g29-wave: ${v0.wave};
+  --g29-wave-img: ${waveImg(v0.wave)};
   --g29-focus: #5e1f5a;
-  --g29-h: ${fl(S.hM,S.h,u)};
-  --g29-pad: ${fl(S.padXM,S.padX,u)};
-  --g29-icon: ${F(S.iconW)};
+  --g29-cur: var(--g29-bg);
+  --g29-icon: ${em(S.iconW)};
   --g29-cut: ${S.cut}px;
-  --g29-arrow: ${F(S.arrowSize)};
-  --g29-wave-h: ${F(S.wH)};
-  box-sizing: border-box ${I};
-  height: var(--g29-h) ${I};
-  min-height: 0 ${I};
-  margin: 0 ${I};
-  padding: 0 calc(var(--g29-pad) + var(--g29-cut) + var(--g29-icon)) 0 var(--g29-pad) ${I};
-  border: 0 ${I};
-  border-radius: ${F(S.rBig)} ${F(S.rSmall)} ${F(S.rArrow)} ${F(S.rSmall)} ${I};
-  background: var(--g29-bg) ${I};
+  --g29-arrow: ${em(S.arrowSize)};
+  --g29-wave-h: ${em(S.wH)};
+  border-radius: ${em(S.rBig)} ${em(S.rSmall)} ${em(S.rArrow)} ${em(S.rSmall)} ${I};
   color: var(--g29-fg) ${I};
-  font-family: ${FONTS[S.font]} ${I};
-  font-size: ${fl(S.fsM,S.fs,u)} ${I};
-  font-weight: ${S.font==='Marko One'?400:S.font==='Aptos'?700:900} ${I};
-  font-style: normal ${I};
-  line-height: var(--g29-h) ${I};
-  letter-spacing: ${(S.ls/100).toFixed(2)}em ${I};
-  text-transform: ${S.lower?'lowercase':'none'} ${I};
-  text-decoration: none ${I};
-  text-align: left ${I};
-  white-space: nowrap ${I};
+  background-color: transparent ${I};
+  background-image:
+    linear-gradient(var(--g29-cur), var(--g29-cur)),
+    var(--g29-wave-img),
+    linear-gradient(var(--g29-cur), var(--g29-cur)) ${I};
+  background-repeat: no-repeat, repeat-x, no-repeat ${I};
+  background-origin: content-box, content-box, border-box ${I};
+  background-clip: content-box, content-box, border-box ${I};
+  background-size: calc(100% + 4px) 100%, calc(var(--g29-wave-h) * 1.6) var(--g29-wave-h), 100% 100% ${I};
+  background-position: right -2px top, left 0 top calc(50% + .5em + ${2+S.wGap}px + var(--g29-wave-h) / 2), 0 0 ${I};
+  border-color: transparent ${I};
   box-shadow: none ${I};
+  text-decoration: none ${I};
   cursor: pointer;
   -webkit-mask: ${mask} ${I};
   mask: ${mask} ${I};
-  transition: background-color .2s ease, color .2s ease ${I};
+  transition: color .2s ease, background-size ${(S.wDur/100).toFixed(2)}s ease ${I};
 }
-.g29-sr * {
-  color: inherit ${I};
-  font: inherit ${I};
-  line-height: inherit ${I};
-  text-transform: inherit ${I};
-  letter-spacing: inherit ${I};
-}
+.g29-sr * { color: inherit ${I}; }
 /* Pfeil */
 .g29-sr::before {
   content: '' ${I};
@@ -148,27 +144,10 @@ function css(fontUrl,force,u='vw'){
   transition: transform .2s ease;
   pointer-events: none;
 }
-/* Welle unter dem Text */
-.g29-sr::after {
-  content: '' ${I};
-  position: absolute;
-  left: var(--g29-pad);
-  right: calc(var(--g29-pad) + var(--g29-cut) + var(--g29-icon));
-  top: calc(50% + .5em + ${2+S.wGap}px);
-  height: var(--g29-wave-h);
-  background: var(--g29-wave);
-  -webkit-mask: url("${wt}") left center / calc(var(--g29-wave-h) * 1.6) var(--g29-wave-h) repeat-x;
-  mask: url("${wt}") left center / calc(var(--g29-wave-h) * 1.6) var(--g29-wave-h) repeat-x;
-  clip-path: inset(-4px 100% -4px 0);
-  transition: clip-path ${(S.wDur/100).toFixed(2)}s ease;
-  pointer-events: none;
-}
 ${H('')} {
-  background: var(--g29-bg-hover) ${I};
+  --g29-cur: var(--g29-bg-hover);
   color: var(--g29-fg-hover) ${I};
-}
-${H('::after')} {
-  clip-path: inset(-4px 0 -4px 0);
+  background-size: 0% 100%, calc(var(--g29-wave-h) * 1.6) var(--g29-wave-h), 100% 100% ${I};
 }
 ${H('::before')} {
   transform: translateX(${S.arrowShift}px);
@@ -185,15 +164,16 @@ ${S.vars.map(v=>`.g29-sr.${clsOf(v)} {${v.ground==='dunkel'?'\n  --g29-focus: #a
   --g29-bg-hover: ${v.bgH};
   --g29-fg: ${v.fg};
   --g29-fg-hover: ${v.fgH};
-  --g29-wave: ${v.wave};
+  --g29-wave-img: ${waveImg(v.wave)};
 }`).join('\n')}
 @media (prefers-reduced-motion: reduce) {
-  .g29-sr, .g29-sr::before, .g29-sr::after { transition: none ${I}; }
+  .g29-sr, .g29-sr::before { transition: none ${I}; }
 }`;
 }
+function levelStyle(L){return `font-family:${FONTS[S.font]};font-weight:${S.font==='Marko One'?400:S.font==='Aptos'?700:900};font-size:${L.fs}px;line-height:${L.h}px;height:${L.h}px;padding:0 ${L.padR}px 0 ${L.pad}px;letter-spacing:${L.ls}px;${S.lower?'text-transform:lowercase;':''}white-space:nowrap`}
 function clsOf(v){return (v.cls||'g29-sr--variante').trim().replace(/[^A-Za-z0-9_-]/g,'-')}
 function ariaOf(v){const a=(v.aria||'').trim();return a||v.text}
-function markup(v){return `<a class="g29-sr ${clsOf(v)}" href="${esc(v.href||'#')}" aria-label="${esc(ariaOf(v))}">${esc(v.text)}</a>`}
+function markup(v){return `<a class="g29-sr ${clsOf(v)}" href="${esc(v.href||'#')}" aria-label="${esc(ariaOf(v))}" style="${levelStyle(lv(LEVELS[level][1]))}">${esc(v.text)}</a>`}
 function jsCode(){return `/* G29 Buttons · Barrierefreiheit
    Macht jede Ebene mit Klasse „g29-sr“ per Tastatur erreichbar und setzt das
    aria-label (aus dem Title-Attribut der Ebene, sonst aus dem sichtbaren Text). */
@@ -226,7 +206,7 @@ function layerText(v){const a=(v.aria||'').trim();return `So richtest du die Var
 
 1. Ebene hinzufügen → Button
    Text: ${v.text}
-   Kein Icon wählen – den Pfeil zeichnet das CSS.
+   Kein Icon wählen – den Pfeil zeichnet das CSS ins rechte Padding.
 
 2. Attribute (Layer Attributes)
    Classes: g29-sr ${clsOf(v)}
@@ -237,13 +217,14 @@ function layerText(v){const a=(v.aria||'').trim();return `So richtest du die Var
    URL:  ${v.href||'#'}
    Ziel: ${S.newTab?'neues Fenster / _blank':'gleiches Fenster / _self'}
 
-4. Größe & Stil
-   Breite und Höhe: auto
-   Zeilenumbruch (Line Wrap): aus
-   Hintergrund, Rahmen, Padding, Schrift, Hover-Farben in SR:
-   egal – das Custom CSS überschreibt sie.
-   „Resize Between Devices“ für Text und Padding: aus
-   (der Button skaliert über das CSS selbst mit der Bildschirmbreite).
+4. Größe & Schrift (Style) – je Gerät eintragen
+   Schrift: ${S.font}${S.font==='Nave'?' (Black, 900)':''}${S.lower?' · Text Transform: lowercase':''}
+   Breite und Höhe: auto · Zeilenumbruch (Line Wrap): aus · Text Align: links
+${'   '+['Gerät','Schrift','Zeilenhöhe','Padding L','Padding R','Laufweite'].map((x,i)=>x.padEnd(i?11:10)).join('')}
+${LEVELS.map(([n,k])=>{const L=lv(k);return '   '+[n,L.fs+'px',L.h+'px',L.pad+'px',L.padR+'px',L.ls+'px'].map((x,i)=>String(x).padEnd(i?11:10)).join('')}).join('\n')}
+   Padding oben/unten: 0 · Rahmen: keiner
+   Hintergrund, Ecken und Hover-Farben in SR: egal – das CSS übernimmt sie.
+   Positionieren wie gewohnt in SR (Ausrichtung, X/Y).
 
 5. Einmal pro Modul
    Moduleinstellungen → CSS/jQuery → Custom CSS: Reiter „2 · Custom CSS“
@@ -285,7 +266,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.h){S.vars[cur][t.dataset.c]=t.dataset.h;buildVar();render()}
   else if(t.dataset.e!==undefined){cur=+t.dataset.e;buildSel();buildVar();render();document.getElementById('vpanel').scrollIntoView({behavior:'smooth',block:'start'})}
-  else if(t.dataset.w!==undefined){const st=document.getElementById('stage'),w=+t.dataset.w;st.style.width=w?w+'px':'';st.classList.toggle('narrow',w>0&&w<600);document.querySelectorAll('#vw .tab').forEach(b=>b.setAttribute('aria-selected',b===t))}
+  else if(t.dataset.lv!==undefined){level=+t.dataset.lv;document.querySelectorAll('#vw .tab').forEach(b=>b.setAttribute('aria-selected',b===t));render()}
   else if(t.dataset.m){codeMode=t.dataset.m;document.querySelectorAll('#cmodes .tab').forEach(b=>b.setAttribute('aria-selected',b===t));render()}
   else if(t.id==='vdup'||t.id==='vnew'){const base=t.id==='vdup'?S.vars[cur]:{name:'Neue Variante',cls:'g29-sr--neu',ground:'hell',bg:'#5e1f5a',bgH:'#ae2f89',fg:'#fbf0dc',fgH:'#fbf0dc',wave:'#a3d1ae',text:'mehr erfahren',aria:'mehr erfahren',href:'#'};const n=JSON.parse(JSON.stringify(base));if(t.id==='vdup'){n.name+=' (Kopie)';n.cls+='-2'}S.vars.splice(cur+1,0,n);cur++;buildSel();buildVar();render()}
   else if(t.id==='vdel'){const m=document.getElementById('vmsg');if(S.vars.length<2){m.textContent='Mindestens eine Variante muss bleiben.';m.hidden=false;return}if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Wirklich löschen?';setTimeout(()=>{t.dataset.sure='';t.textContent='Löschen'},3000);return}t.dataset.sure='';t.textContent='Löschen';S.vars.splice(cur,1);cur=Math.max(0,cur-1);buildSel();buildVar();render()}
